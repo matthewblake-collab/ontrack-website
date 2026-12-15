@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Join my group on OnTrack Focus</title>
+  <meta name="description" content="You've been invited to a group on OnTrack Focus." />
+  <meta property="og:title" content="Join my group on OnTrack Focus" />
+  <meta property="og:description" content="Tap to join. Train together, keep each other on track." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script>
+    // The invite code is the last part of the path: /join/ABCD1234
+    window.INVITE_CODE = (location.pathname.split('/').filter(Boolean)[1] || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    // Safari's app banner: "Open" when OnTrack is installed, "Get" when it isn't.
+    var m = document.createElement('meta');
+    m.name = 'apple-itunes-app';
+    m.content = 'app-id=6760957657, app-argument=https://ontrack-focus.com/join/' + window.INVITE_CODE;
+    document.head.appendChild(m);
+  </script>
+  <style>
+    :root { --bg: #0a0a0a; --surface: #141414; --border: rgba(255,255,255,0.1); --text: #f5f5f5; --muted: rgba(245,245,245,0.62); --accent: #e8ff47; --accent-ink: #0a0a0a; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    main { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; max-width: 420px; margin: 0 auto; padding: 32px 24px calc(32px + env(safe-area-inset-bottom)); }
+    .badge { width: 64px; height: 64px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; font-size: 30px; margin-bottom: 24px; }
+    h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.02em; }
+    p { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0 0 28px; }
+    .btn { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; font-size: 17px; font-weight: 600; text-decoration: none; margin-bottom: 12px; border: 1px solid var(--border); color: var(--text); background: var(--surface); cursor: pointer; width: 100%; font-family: inherit; }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .btn:active { transform: scale(0.98); }
+    .steps { margin-top: 28px; padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
+    .steps h2 { font-size: 14px; margin: 0 0 10px; color: var(--text); }
+    .steps ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .code { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.08em; color: var(--text); }
+    @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge" aria-hidden="true">👥</div>
+    <h1>You're invited to a group</h1>
+    <p>Join on OnTrack Focus to book sessions together and keep each other on track.</p>
+
+    <a class="btn primary" id="open" href="#">Open in OnTrack</a>
+    <a class="btn" href="https://apps.apple.com/app/id6760957657">Get the app</a>
+
+    <div class="steps">
+      <h2>No app yet?</h2>
+      <ol>
+        <li><button class="btn" id="copy" type="button" style="min-height:44px;margin:6px 0 8px;font-size:15px">Copy invite</button></li>
+        <li>Get the app and sign up</li>
+        <li>Social, then Join with code, then Paste</li>
+      </ol>
+      <p style="margin:12px 0 0;font-size:13px">Invite code <span class="code" id="code"></span></p>
+    </div>
+  </main>
+  <script>
+    var code = window.INVITE_CODE;
+    var link = 'https://ontrack-focus.com/join/' + code;
+    document.getElementById('code').textContent = code || 'missing';
+    document.getElementById('open').href = 'ontrack://join/' + code;
+    document.getElementById('copy').addEventListener('click', function () {
+      var btn = this;
+      var done = function () { btn.textContent = 'Copied'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(done, function () { prompt('Copy this invite', link); });
+      } else {
+        prompt('Copy this invite', link);
+      }
+    });
+  </script>
+</body>
+</html>

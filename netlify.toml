@@ -35,3 +35,9 @@
 
 [functions."threads-fetch"]
   schedule = "0 20 * * *"
+
+# Universal links: iOS reads this file to let ontrack-focus.com/join/* open the app.
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"

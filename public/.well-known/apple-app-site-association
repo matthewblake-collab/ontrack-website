@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["ZNSQCFUGV4.com.blakeMatt.OnTrack"],
+        "components": [
+          { "/": "/join/*", "comment": "Group invite links open the app" }
+        ]
+      }
+    ]
+  }
+}
